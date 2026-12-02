@@ -1,6 +1,6 @@
 # Source and license notice
 
-Translator was started from Wizard App Manager's hello reference template (GPL-3.0-only, matching this repository's
+Translator was started from Wizard App Manager's hello reference template (MIT, matching this repository's
 LICENSE; no warranty) and rewritten for translation in November 2026 for Miguel's box.
 
 ## Server engine
