@@ -40,6 +40,12 @@ health: /healthz
 switches:
   contract: wizard.app-switches/1
   path: /api/switches
+# Direct calls to a model provider (wizard-os spec/WIZARD_MD.md rule 18, DECISIONS #118): only the bakeoff/ developer
+# scripts call Tinfoil, run by hand with test prompts; they are not in the app image, and the app itself calls no cloud.
+cloud_hosts:
+  inference.tinfoil.sh:
+    sends: test prompts from the bakeoff/ developer scripts, only when a developer runs them by hand
+    owner_asks: true
 ---
 
 # Translator
