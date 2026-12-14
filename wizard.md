@@ -4,7 +4,7 @@ id: translator
 name: Translator
 type: service
 category: app
-version: 0.2.0
+version: 0.2.1
 summary: Translate Thai, English and more with a private AI model, or offline on your phone.
 license: MIT
 icon: icon.png

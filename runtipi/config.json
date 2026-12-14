@@ -10,8 +10,8 @@
     "utilities"
   ],
   "description": "Private translation between Thai, English, Japanese, Chinese, Korean, Vietnamese, Spanish, French, German and Russian. Best quality comes from a private AI model through your Tinfoil app (connect Tinfoil first); the Firefox Translations engine also runs offline on your phone. The box keeps no model of its own: about 160 MB of RAM.",
-  "tipi_version": 2,
-  "version": "0.2.0",
+  "tipi_version": 10,
+  "version": "0.2.1",
   "source": "https://github.com/humanitylabs-org/wizard-translator",
   "exposable": false,
   "supported_architectures": [
