@@ -7,6 +7,20 @@ P = json.load(open('phrases.json'))
 OUT = Path('results'); OUT.mkdir(exist_ok=True)
 NAMES = {'en': 'English', 'th': 'Thai', 'ja': 'Japanese', 'zh': 'Simplified Chinese'}
 
+_TINFOIL = {}
+
+
+def tinfoil_chat(body, key):
+    """One Tinfoil chat call through Tinfoil's SDK (`pip install tinfoil==0.14.0`, the version Wizard apps pin), which verifies the enclave before anything is
+    sent; a plain HTTPS call to the inference host checks nothing (wizard-os#1623)."""
+    from tinfoil import TinfoilAI
+    client = _TINFOIL.setdefault(key, TinfoilAI(api_key=key))
+    std = {k: v for k, v in body.items() if k in ('model', 'messages', 'temperature', 'max_tokens')}
+    extra = {k: v for k, v in body.items() if k not in std}
+    r = client.chat.completions.create(**std, **({'extra_body': extra} if extra else {}))
+    return {'choices': [{'message': {'content': r.choices[0].message.content or ''}}]}
+
+
 def post(url, body, headers=None, timeout=120):
     for attempt in range(3):
         req = urllib.request.Request(url, json.dumps(body).encode(), {'Content-Type': 'application/json', **(headers or {})})
@@ -33,7 +47,7 @@ def llm(model, extra=None):
                 'messages': [{'role': 'system', 'content': SYSTEM.format(s=NAMES[s], t=NAMES[t])},
                              {'role': 'user', 'content': text}]}
         body.update(extra or {})
-        d = post('https://inference.tinfoil.sh/v1/chat/completions', body, {'Authorization': 'Bearer ' + key})
+        d = tinfoil_chat(body, key)
         return d['choices'][0]['message']['content'].strip()
     return f
 
